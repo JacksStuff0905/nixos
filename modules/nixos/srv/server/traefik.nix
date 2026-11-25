@@ -144,7 +144,7 @@ in
 
   config = lib.mkIf cfg.enable {
     systemd.tmpfiles.rules = [
-      "d ${certDir} 0750 0 0"
+      "d ${certDir} 0755 0 0"
     ];
 
     srv.server."${name}".certificates.default = lib.mkDefault config.host.networking.domain;
