@@ -88,13 +88,13 @@ in
 
             ip = (util.tools.ip-nix.splitIp config.host.networking.ip).ip;
           in
-          (lib.mkMerge [
-            (mkOption ({
+          (mkOption (
+            {
               "router" = "${ip}";
               "dns-server" = "${ip}";
-            }))
-            (mkOption cfg.options)
-          ]);
+            }
+            // cfg.options
+          ));
       };
     };
   };

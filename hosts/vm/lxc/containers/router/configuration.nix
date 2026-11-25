@@ -52,6 +52,9 @@
         dhcp = {
           enable = true;
           interface = config.srv.server.router.lan.bridge.name;
+          options = {
+            dns-server = "192.168.10.5";
+          };
         };
       };
     };
