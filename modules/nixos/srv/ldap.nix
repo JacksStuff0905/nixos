@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.srv.ldap;
-  serverUrl = "ldap://192.168.10.7:3890";
+  serverUrl = "ldap://host.auth.srv.lan:3890";
 
   base = "dc=srv,dc=lan";
   bindDN = "cn=readonly,ou=services,dc=srv,dc=lan";

@@ -85,7 +85,7 @@ in
         ldapUser = "samba";
 
         domain = "srv.lan";
-        ldapHost = "192.168.10.7";
+        ldapHost = "host.auth.srv.lan";
 
         secret.ldap-password = ../../../../../secrets/ldap-users/samba-service-password.age;
       };
