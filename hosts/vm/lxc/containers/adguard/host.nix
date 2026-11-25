@@ -10,7 +10,7 @@
       mac = "bc:24:11:be:7b:ae";
       publicServices.dns = {
         proto = "http";
-        port = 80;
+        port = 3000;
 
         middlewares = [ "auth.srv.lan" ];
 
