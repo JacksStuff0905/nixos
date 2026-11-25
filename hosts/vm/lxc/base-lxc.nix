@@ -44,6 +44,12 @@
     # Trust CA
     security.pki.certificateFiles = [ ./ssl/ca.crt ];
 
+    # Enable zabbix agent
+    srv.zabbix-agent = {
+      enable = lib.mkDefault true;
+      enableActive = lib.mkDefault true;
+    };
+
     # Supress systemd units that don't work because of LXC
     systemd.suppressedSystemUnits = [
       "dev-mqueue.mount"
