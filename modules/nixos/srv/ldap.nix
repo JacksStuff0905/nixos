@@ -69,5 +69,13 @@ in
         "ldap"
       ];
     };
+
+    # Start LDAP before tmpfiles
+    systemd.services.systemd-tmpfiles-setup.after = [
+      "nss-user-lookup.target"
+    ];
+    systemd.services.systemd-tmpfiles-resetup.after = [
+      "nss-user-lookup.target"
+    ];
   };
 }
