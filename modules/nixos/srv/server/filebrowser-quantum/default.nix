@@ -127,11 +127,22 @@ in
   config =
     let
       configFile = settingsFormat.generate "filebrowser.yaml" ({
-        server = {
+        http = {
           listen = "0.0.0.0";
           port = cfg.port;
           baseURL = "/";
-          database = "${cfg.fbData}/filebrowser.db";
+        };
+
+        server = {
+          logging = [
+            {
+              output = "stdout";
+              levels = "info|warning|error|debug";
+            }
+          ];
+          database = {
+            path = "${cfg.fbData}/filebrowser.sqlite";
+          };
           cacheDir = cacheDir;
           sources = [
             {
@@ -141,6 +152,12 @@ in
                 createUserDir = true;
                 defaultUserScope = "/";
                 defaultEnabled = true;
+                defaultPermissions = {
+                  modify = true;
+                  delete = true;
+                  create = true;
+                  download = true;
+                };
               };
             }
           ]
@@ -150,6 +167,12 @@ in
             config = {
               defaultEnabled = s.defaultEnabled;
               disabled = false;
+              defaultPermissions = {
+                modify = true;
+                delete = true;
+                create = true;
+                download = true;
+              };
             };
           }) cfg.sources.extra);
         };
@@ -163,13 +186,9 @@ in
           password.enabled = false;
         };
 
-        userDefaults.permissions = {
+        userDefaults.account.permissions = {
           admin = false;
-          modify = true;
           share = true;
-          delete = true;
-          create = true;
-          download = true;
         };
       });
     in
@@ -177,6 +196,8 @@ in
       environment.systemPackages = [
         pkgs.nfs-utils
         pkgs.cifs-utils
+        pkgs.ffmpeg
+        pkgs.sqlite
       ];
 
       boot.supportedFilesystems = [ "nfs" ];
