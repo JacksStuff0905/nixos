@@ -25,9 +25,6 @@ in
       };
     };
 
-    # Temp fix
-    services.seatd.enable = true;
-
     users.users."${config.host.user.name}".extraGroups = [
       "video"
       "input"
