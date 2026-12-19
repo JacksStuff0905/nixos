@@ -186,7 +186,7 @@ let
               let
                 n = config.host.user.name;
               in
-              if pkgs.stdenv.isLinux then (if n == "root" then "/root" else "/home/${n}") else "/Users/${n}";
+              if pkgs.stdenv.hostPlatform.isLinux then (if n == "root" then "/root" else "/home/${n}") else "/Users/${n}";
           };
           email = mkOption {
             type = attrsOf str;
